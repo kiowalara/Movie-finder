@@ -153,6 +153,7 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
 <dialog id="pwdlg"><h3>Zugangsdaten entsperren</h3>
   <form id="pwf"><div class="m">Im Repository liegt eine verschlüsselte Datei mit TMDB-Key und Proxy-URL. Gib dein Passwort ein.</div>
     <input id="pw2" type="password" autocomplete="current-password" aria-label="Passwort" required><div class="m" id="pwmsg" style="color:var(--err)"></div>
+    <div class="m">Passwort vergessen? Es lässt sich nicht wiederherstellen. Trage Key und Proxy im Zahnrad neu ein und speichere eine neue Datei mit neuem Passwort.</div>
     <div style="margin-top:10px"><button>Entsperren</button> <button type="button" class="ghost" id="pwx">Später</button></div></form></dialog>
 <dialog id="setdlg" class="wide"><h3>Einstellungen</h3>
     <label for="key">TMDB-API-Key (bleibt nur in diesem Browser)</label><input id="key" type="password" autocomplete="off">
@@ -163,7 +164,8 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
       <button type="button" class="ghost" id="lock">Verschlüsselt speichern</button> <button type="button" class="ghost" id="unlock">Mit Passwort laden</button>
     </div>
     <label for="tex">Texturen</label><select id="tex"><option value="soft">Dezent</option><option value="strong">Kräftig</option><option value="off">Aus</option></select>
-    <button type="button" class="ghost" id="ex" style="margin-top:8px">Dienste exportieren</button>
+    <button type="button" class="ghost" id="ex" style="margin-top:8px">Dienste als services.json speichern</button>
+    <div class="m">Legst du diese Datei ins Repository, gilt die Liste für alle Geräte. Eigene Änderungen im Browser bleiben erhalten.</div>
     <label class="m">Dienste importieren<input id="im" type="file" accept=".json"></label>
     <button type="button" class="ghost" id="rs">Standarddienste wiederherstellen</button>
   
@@ -609,7 +611,7 @@ $('#sv').addEventListener('click', e => {
   if (b.dataset.a === 'edit') openForm(s);
   else if (b.dataset.a === 'idx') buildIndex(s).catch(e => { building = false; $('#info').textContent = 'Index-Fehler: ' + e.message; });
   else if (b.dataset.a === 'exp') expIdx(s);
-  else if (confirm(s.name + ' entfernen?')) { S.services = S.services.filter(x => x.id !== s.id); save(); drawServices(); }
+  else if (confirm(s.name + ' entfernen?')) { S.services = S.services.filter(x => x.id !== s.id); S.removed = [...new Set([...(S.removed || []), s.id])]; save(); drawServices(); }
 });
 $('#addbtn').addEventListener('click', () => openForm(null));
 $('#t').addEventListener('change', typeUI); $('#cx').addEventListener('click', () => $('#dlg').close());
@@ -631,8 +633,8 @@ $('#cols').addEventListener('change', e => {
 $('#key').value = S.key; $('#px').value = S.proxy;
 $('#key').addEventListener('input', e => { S.key = e.target.value.trim(); save(); });
 $('#px').addEventListener('input', e => { S.proxy = e.target.value.trim(); save(); });
-$('#ex').addEventListener('click', () => dlFile('filmsuche-dienste.json', JSON.stringify(S.services, null, 2), 'application/json'));
-$('#rs').addEventListener('click', () => { if (confirm('Alle eigenen Änderungen an den Diensten verwerfen?')) { S.services = structuredClone(DEF); save(); drawServices(); } });
+$('#ex').addEventListener('click', () => dlFile('services.json', JSON.stringify(S.services, null, 2), 'application/json'));
+$('#rs').addEventListener('click', () => { if (confirm('Alle eigenen Änderungen an den Diensten verwerfen?')) { S.services = structuredClone(SHARED || DEF); S.base = SHARED || DEF; S.removed = []; save(); drawServices(); } });
 $('#im').addEventListener('change', async e => { try { S.services = JSON.parse(await e.target.files[0].text()); save(); drawServices(); } catch { alert('Die Datei ist keine gültige Dienste-Liste.'); } });
 
 $('#th').addEventListener('click', e => {
@@ -649,6 +651,21 @@ $('#f').addEventListener('submit', e => { e.preventDefault(); go($('#q').value.t
 $$('.av,#min,#hide,#sub,#gq,#unk,#grp').forEach(el => el.addEventListener('input', () => rows.length && render()));
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
 $('#hist').innerHTML = ld('hist', []).map(x => `<option value="${esc(x)}">`).join('');
+// ---------- Gemeinsame Dienste-Liste: services.json im Repository + persönliche Änderungen ----------
+let SHARED = null;
+const sig = s => JSON.stringify(Object.entries(s).filter(([, v]) => v !== '' && v != null).sort(([a], [b]) => a < b ? -1 : 1));
+async function syncShared() {
+  let SH; try { const r = await fetch('services.json', {cache: 'no-store'}); if (!r.ok) return; SH = await r.json(); } catch { return; }
+  if (!Array.isArray(SH)) return;
+  SHARED = SH; const old = S.base || DEF, rm = new Set(S.removed || []), loc = new Map(S.services.map(s => [s.id, s])), out = [];
+  for (const n of SH) {
+    const l = loc.get(n.id), o = old.find(x => x.id === n.id); loc.delete(n.id);
+    if (!l) { if (!rm.has(n.id)) out.push(n); }                     // neuer Dienst vom Betreiber
+    else out.push(o && sig(l) === sig(o) ? n : l);                  // unverändert: Betreiber-Fassung, eigene Änderung: bleibt
+  }
+  for (const [id, l] of loc) { const o = old.find(x => x.id === id); if (!(o && sig(l) === sig(o))) out.push(l); }   // eigene Dienste bleiben, vom Betreiber entfernte unveränderte verschwinden
+  S.services = out; S.base = SH; save(); drawServices();
+}
 // ---------- Spalten direkt in der Tabelle: ziehen, Menü; Zahnrad ----------
 let dragK = null;
 $('#th').addEventListener('dragstart', e => { const th = e.target.closest('th[data-col]'); if (!th) return; dragK = th.dataset.col; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragK); });
@@ -701,7 +718,7 @@ if (!S.key && !S.proxy) fetch('secrets.enc.json', {cache: 'no-store'}).then(r =>
 const applyTex = v => { if (v === 'soft') delete document.documentElement.dataset.tex; else document.documentElement.dataset.tex = v; };
 $('#tex').value = ld('tex', 'soft'); applyTex($('#tex').value);
 $('#tex').addEventListener('change', e => { sv('tex', e.target.value); applyTex(e.target.value); });
-drawServices(); drawCols(); drawHead(); typeUI();
+drawServices(); drawCols(); drawHead(); typeUI(); syncShared();
 const hm = location.hash.match(/q=([^&]+)/); if (hm) { $('#q').value = decodeURIComponent(hm[1]); go($('#q').value); }
 </script>
 </body>
