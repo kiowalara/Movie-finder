@@ -1,0 +1,159 @@
+[
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "type": "tmdb",
+    "arg": "Netflix",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://www.netflix.com/search?q={q}"
+  },
+  {
+    "id": "mubi",
+    "name": "Mubi",
+    "type": "tmdb",
+    "arg": "MUBI",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true
+  },
+  {
+    "id": "kanopy",
+    "name": "Kanopy",
+    "type": "tmdb",
+    "arg": "Kanopy",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true
+  },
+  {
+    "id": "bbc",
+    "name": "BBC iPlayer",
+    "type": "tmdb",
+    "arg": "BBC iPlayer",
+    "avail": "stream",
+    "region": "GB",
+    "stream_only": true,
+    "open": "https://www.bbc.co.uk/iplayer/search?q={q}"
+  },
+  {
+    "id": "ard",
+    "name": "ARD",
+    "type": "mediathek",
+    "arg": "ARD,BR,HR,MDR,NDR,RBB,SR,SWR,WDR,ONE",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://www.ardmediathek.de/suche/{q}"
+  },
+  {
+    "id": "zdf",
+    "name": "ZDF",
+    "type": "mediathek",
+    "arg": "ZDF,3SAT",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://www.zdf.de/suche?q={q}"
+  },
+  {
+    "id": "arte",
+    "name": "Arte",
+    "type": "mediathek",
+    "arg": "ARTE",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://www.arte.tv/de/search/?q={q}"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "type": "youtube",
+    "arg": "full movie",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://www.youtube.com/results?search_query={q}"
+  },
+  {
+    "id": "archive",
+    "name": "archive.org",
+    "type": "archive",
+    "arg": "",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://archive.org/details/movies?tab=collection&query={q}&sort=-downloads"
+  },
+  {
+    "id": "rarefilmm",
+    "name": "rarefilmm",
+    "type": "html",
+    "arg": "https://rarefilmm.com/?s={q}",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true
+  },
+  {
+    "id": "bilibili",
+    "name": "bilibili",
+    "type": "youtube",
+    "arg": "full movie",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://search.bilibili.com/en/all?keyword={q}&from_source=web_search&search_source=5"
+  },
+  {
+    "id": "ubuweb",
+    "name": "UbuWeb",
+    "type": "siteindex",
+    "arg": "https://www.ubu.com/film/index.html",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": ""
+  },
+  {
+    "id": "fya",
+    "name": "Films for Action",
+    "type": "ddg",
+    "arg": "filmsforaction.org",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://www.filmsforaction.org/library/?search={q}"
+  },
+  {
+    "id": "afa",
+    "name": "Anarchist Film Archive",
+    "type": "ddg",
+    "arg": "anarchistfilmarchive.org",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://christiebooks.co.uk/anarchist-film-archive/"
+  },
+  {
+    "id": "worldcat",
+    "name": "WorldCat (Bibliotheken)",
+    "type": "html",
+    "arg": "https://search.worldcat.org/de/search?q={q}&itemType=vis%2Cvideo&itemSubType=vis-digital%2Cvideo-dvd%2Cvideo-vhs%2Cvideo-digital%2Cvideo-film%2Cvideo-bluray",
+    "avail": "bibliothek",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://search.worldcat.org/de/search?q={q}&itemType=vis%2Cvideo&itemSubType=vis-digital%2Cvideo-dvd%2Cvideo-vhs%2Cvideo-digital%2Cvideo-film%2Cvideo-bluray"
+  },
+  {
+    "id": "archiveorgfullmoviemxixme7s",
+    "name": "archive.org \"full movie\"",
+    "type": "archive",
+    "arg": "",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://archive.org/search?query=subject%3A%22full+movie%22+{q}"
+  }
+]
