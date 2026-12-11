@@ -155,5 +155,35 @@
     "region": "DE",
     "stream_only": true,
     "open": "https://archive.org/search?query=subject%3A%22full+movie%22+{q}"
+  },
+  {
+    "id": "filmdienstmxiz6bw9",
+    "name": "Filmdienst",
+    "type": "siteindex",
+    "arg": "https://www.filmdienst.de/heimkino/tv-mediatheken",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": ""
+  },
+  {
+    "id": "srfchmxiz6vfe",
+    "name": "SRF.ch",
+    "type": "mediathek",
+    "arg": "",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://mediathekviewweb.de/#query={q}"
+  },
+  {
+    "id": "allermediathekenmxiz7gli",
+    "name": "Alle ÖR-Mediatheken",
+    "type": "ddg",
+    "arg": "",
+    "avail": "stream",
+    "region": "DE",
+    "stream_only": true,
+    "open": "https://mediathekviewweb.de/#query={q}"
   }
 ]
