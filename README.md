@@ -77,3 +77,5 @@ Die Menünamen bei Cloudflare ändern sich gelegentlich. Der Weg bleibt aber gle
 
 ## tbd
 - Dienste hinzufügen: uA https://instr.iastate.libguides.com/c.php?g=49512&p=318829
+- Benennung: Dienste = Quellen
+- Dienste aktualisieren
