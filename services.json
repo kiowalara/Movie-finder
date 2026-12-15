@@ -85,7 +85,7 @@
     "avail": "stream",
     "region": "DE",
     "stream_only": true,
-    "open": "https://archive.org/details/movies?tab=collection&query={q}&sort=-downloads"
+    "open": "https://archive.org/search?query={q}"
   },
   {
     "id": "rarefilmm",
@@ -97,16 +97,6 @@
     "stream_only": true
   },
   {
-    "id": "bilibili",
-    "name": "bilibili",
-    "type": "youtube",
-    "arg": "full movie",
-    "avail": "stream",
-    "region": "DE",
-    "stream_only": true,
-    "open": "https://search.bilibili.com/en/all?keyword={q}&from_source=web_search&search_source=5"
-  },
-  {
     "id": "ubuweb",
     "name": "UbuWeb",
     "type": "siteindex",
@@ -114,7 +104,7 @@
     "avail": "stream",
     "region": "DE",
     "stream_only": true,
-    "open": ""
+    "open": "https://www.google.com/search?q=site%3Aubu.com%2Ffilm+{q}"
   },
   {
     "id": "fya",
@@ -123,8 +113,7 @@
     "arg": "filmsforaction.org",
     "avail": "stream",
     "region": "DE",
-    "stream_only": true,
-    "open": "https://www.filmsforaction.org/library/?search={q}"
+    "stream_only": true
   },
   {
     "id": "afa",
@@ -133,57 +122,15 @@
     "arg": "anarchistfilmarchive.org",
     "avail": "stream",
     "region": "DE",
-    "stream_only": true,
-    "open": "https://christiebooks.co.uk/anarchist-film-archive/"
+    "stream_only": true
   },
   {
     "id": "worldcat",
     "name": "WorldCat (Bibliotheken)",
-    "type": "html",
-    "arg": "https://search.worldcat.org/de/search?q={q}&itemType=vis%2Cvideo&itemSubType=vis-digital%2Cvideo-dvd%2Cvideo-vhs%2Cvideo-digital%2Cvideo-film%2Cvideo-bluray",
+    "type": "link",
+    "arg": "https://search.worldcat.org/search?q={q}",
     "avail": "bibliothek",
     "region": "DE",
-    "stream_only": true,
-    "open": "https://search.worldcat.org/de/search?q={q}&itemType=vis%2Cvideo&itemSubType=vis-digital%2Cvideo-dvd%2Cvideo-vhs%2Cvideo-digital%2Cvideo-film%2Cvideo-bluray"
-  },
-  {
-    "id": "archiveorgfullmoviemxixme7s",
-    "name": "archive.org \"full movie\"",
-    "type": "archive",
-    "arg": "",
-    "avail": "stream",
-    "region": "DE",
-    "stream_only": true,
-    "open": "https://archive.org/search?query=subject%3A%22full+movie%22+{q}"
-  },
-  {
-    "id": "filmdienstmxiz6bw9",
-    "name": "Filmdienst",
-    "type": "siteindex",
-    "arg": "https://www.filmdienst.de/heimkino/tv-mediatheken",
-    "avail": "stream",
-    "region": "DE",
-    "stream_only": true,
-    "open": ""
-  },
-  {
-    "id": "srfchmxiz6vfe",
-    "name": "SRF.ch",
-    "type": "mediathek",
-    "arg": "",
-    "avail": "stream",
-    "region": "DE",
-    "stream_only": true,
-    "open": "https://mediathekviewweb.de/#query={q}"
-  },
-  {
-    "id": "allermediathekenmxiz7gli",
-    "name": "Alle ÖR-Mediatheken",
-    "type": "ddg",
-    "arg": "",
-    "avail": "stream",
-    "region": "DE",
-    "stream_only": true,
-    "open": "https://mediathekviewweb.de/#query={q}"
+    "stream_only": true
   }
 ]

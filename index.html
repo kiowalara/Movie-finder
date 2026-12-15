@@ -90,6 +90,28 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14p
 td{padding:10px 14px}tr.sub td[data-c=title]{padding-left:30px}
 .tag{border-radius:999px}.strip{padding:8px 20px}
 dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:600 20px var(--serif)}
+/* ---- v6 ---- */
+.card:nth-of-type(1){--mp:-60px -100px}.card:nth-of-type(2){--mp:-250px -250px}.card:nth-of-type(3){--mp:-40px -230px}
+.tog{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;cursor:pointer;background:var(--panel)}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog::before{content:'';width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mut);flex:none}
+.tog:has(input:checked){background:color-mix(in srgb,var(--cc,var(--c2)) 13%,var(--panel));border-color:var(--cc,var(--c2));font-weight:600}
+.tog:has(input:checked)::before{background:var(--cc,var(--c2));border-color:var(--cc,var(--c2))}
+.tog:has(input:focus-visible){outline:2px solid var(--c1);outline-offset:2px}
+.srow .tog{flex:1;margin:3px 0}
+.tools2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}.tools2 .ghost{padding:3px 9px;font-size:12px;border-radius:10px}
+#trb{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--c4);color:var(--c4);background:color-mix(in srgb,var(--c4) 9%,transparent);border-radius:999px;padding:4px 12px;font-weight:600}
+#trb.on{background:var(--c4);color:var(--bg);border-style:solid}
+.dx{position:absolute;top:10px;right:12px;background:none;color:var(--mut);font-size:26px;line-height:1;padding:2px 9px;border-radius:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 28px 14px 0}.tabs button{background:none;color:var(--mut);border-radius:8px 8px 0 0;font-weight:600;padding:7px 12px}.tabs button.on{color:var(--fg);box-shadow:inset 0 -2px var(--c1)}
+dialog h4{margin:14px 0 4px}dialog ul{padding-left:18px;margin:4px 0}dialog li{margin:4px 0}dialog p{margin:6px 0}
+tr.gh td{background:color-mix(in srgb,var(--c1) 8%,var(--panel));font:600 15px var(--serif);padding:9px 14px;border-top:1px solid var(--line)}tr.gh .m{font:12px system-ui}
+tr.in td[data-c=title]{padding-left:30px}
+.rng{display:flex;gap:4px}.rng input{min-width:0;width:58px}#th select{margin:0;padding:4px 6px;font-size:13px;max-width:150px}
+th.over{box-shadow:inset 3px 0 var(--c1)}th.drag{opacity:.4}.grip{color:var(--mut);margin-right:5px;font-size:11px;opacity:.55}
+.ck{width:66px}.ck .x{padding:0 3px;font-size:13px;vertical-align:middle}
+#selpop{padding:6px}#selpop button{display:block;width:100%;text-align:left;background:none;color:var(--fg);padding:7px 10px;font-weight:500;border-radius:8px}
+#selpop button:hover{background:color-mix(in srgb,var(--c1) 11%,transparent)}#selpop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 </style>
 </head>
 <body>
@@ -97,27 +119,31 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
   <div class="brand"><span>Filmsuche</span><button type="button" class="x" id="gear" aria-label="Einstellungen" title="Einstellungen">⚙</button></div>
   <details class="card p1" style="--cc:var(--c1)" open><summary>Dienste</summary><div class="body">
     <button type="button" class="wide" id="addbtn">+ Dienst hinzufügen</button>
+    <div class="tools2"><button type="button" class="ghost" id="svall" title="Alle Dienste für die Suche auswählen">Alle an</button><button type="button" class="ghost" id="svnone" title="Alle Dienste abwählen">Alle aus</button>
+      <button type="button" class="ghost" id="ex" title="Dienste als services.json speichern">⤓ Export</button>
+      <label class="ghost" title="Dienste aus einer Datei laden" style="cursor:pointer;padding:3px 9px;font-size:12px;border-radius:10px;border:1px solid var(--line);display:inline-block">⤒ Import<input id="im" type="file" accept=".json" hidden></label>
+      <button type="button" class="ghost" id="rs" title="Standarddienste wiederherstellen">↺ Standard</button></div>
     <div id="sv"></div>
   </div></details>
   <details class="card p2" style="--cc:var(--c2)" open><summary>Verfügbarkeit</summary><div class="body">
-    <label><input type="checkbox" class="av" value="stream" checked><span class="tag av-stream">Stream</span> sofort ansehbar</label>
-    <label><input type="checkbox" class="av" value="miete" checked><span class="tag av-miete">Miete/Kauf</span> online</label>
-    <label><input type="checkbox" class="av" value="bibliothek" checked><span class="tag av-bibliothek">Bibliothek</span> ausleihbar</label>
+    <label class="tog"><input type="checkbox" class="av" value="stream" checked><span class="tag av-stream">Stream</span> sofort ansehbar</label>
+    <label class="tog"><input type="checkbox" class="av" value="miete" checked><span class="tag av-miete">Miete/Kauf</span> online</label>
+    <label class="tog"><input type="checkbox" class="av" value="bibliothek" checked><span class="tag av-bibliothek">Bibliothek</span> ausleihbar</label>
   </div></details>
   <details class="card p3" style="--cc:var(--c3)" open><summary>Treffer eingrenzen<button type="button" class="q" data-help="filter" aria-label="Hilfe zu den Filtern">?</button></summary><div class="body">
     <input id="gq" placeholder="In allen Spalten suchen">
-    <label><input type="checkbox" id="unk" checked>Unbekannte Werte zeigen</label>
-    <label><input type="checkbox" id="grp" checked>Gleiche Filme zusammenfassen</label>
-    <label><input type="checkbox" id="sub">Nur mit Untertiteln</label>
+    <label class="tog"><input type="checkbox" id="unk" checked>Unbekannte Werte zeigen</label>
+    <label class="tog"><input type="checkbox" id="grp" checked>Gleiche Filme zusammenfassen</label>
+    <label class="tog"><input type="checkbox" id="sub">Nur mit Untertiteln</label>
     <div class="group"><b>Länge</b>
       <label for="min">Mindestlänge in Minuten</label><input id="min" type="number" min="0" value="60">
-      <label><input type="checkbox" id="hide">Kürzere Treffer ausblenden</label>
+      <label class="tog"><input type="checkbox" id="hide">Kürzere Treffer ausblenden</label>
     </div>
   </div></details>
   </aside>
 <main>
   <form class="top" id="f">
-    <div class="bar"><input id="q" list="hist" placeholder="Filmtitel, z. B. Außer Atem 1960   ( / drücken zum Suchen )" autofocus required><button>Suchen</button></div>
+    <div class="bar"><input id="q" list="hist" placeholder="Welcher Film wartet heute auf dich?" autofocus required><button>Suchen</button></div>
     <datalist id="hist"></datalist>
     <details id="adv"><summary>Erweiterte Suche</summary>
       <div class="grid"><input id="ad" placeholder="Regisseur"><input id="ay" placeholder="Jahr oder 1990-1999"><input id="ac" placeholder="Land, z. B. Frankreich"></div>
@@ -127,10 +153,9 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
   <div class="strip" id="cw" hidden><span class="lab">Meintest du</span><div id="cands"></div></div>
   <div class="strip" id="sw" hidden><span class="lab">Quellen</span><div id="stat"></div></div>
   <section class="res">
-    <div class="tools"><span id="info">Gib einen Titel ein. Mit TMDB-Key erkennt die Suche den Film und sucht auch unter Original- und deutschem Titel.</span><span class="sp"></span>
+    <div class="tools"><span id="info" aria-live="polite">Gib einen Titel ein. Mit TMDB-Key erkennt die Suche den Film und sucht auch unter Original- und deutschem Titel.</span><span class="sp"></span>
       <button type="button" class="ghost" id="trb" hidden></button><button type="button" class="ghost" id="colbtn">Spalten ▾</button><span id="nsel" class="m"></span>
-      <button type="button" class="ghost" id="ecsv" title="Auswahl (oder alle sichtbaren Treffer) als CSV speichern">CSV</button>
-      <button type="button" class="ghost" id="ejson" title="Auswahl (oder alle sichtbaren Treffer) als JSON speichern">JSON</button></div>
+      </div>
     <div class="wrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
   </section>
 </main>
@@ -140,14 +165,16 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
     <select id="t">
       <option value="tmdb">Streaminganbieter (via TMDB)</option><option value="mediathek">Mediathek-Sender</option>
       <option value="youtube">YouTube</option><option value="archive">archive.org</option><option value="ddg">Website per Domain</option>
-      <option value="html">Eigene Such-URL</option><option value="link">Katalog-Link (Bibliothek)</option>
+      <option value="html">Eigene Such-URL</option><option value="link">Katalog-Link (Bibliothek)</option><option value="lobid">Bibliotheksverbund hbz (lobid)</option>
       <option value="siteindex">Seitenindex (Übersicht → Unterseiten)</option>
     </select>
     <input id="a"><div class="m" id="hint"></div>
+    <div id="libbox" hidden><input id="libq" placeholder="Bibliothek suchen: Name oder Ort"><div id="libres"></div><button type="button" class="ghost" id="libadd" hidden>Ausgewählte als Dienste hinzufügen</button></div>
     <div class="tm"><input id="r" placeholder="Land, z. B. DE" maxlength="2"><label><input type="checkbox" id="so" checked>Nur aktuell streambar</label></div>
-    <input id="o" placeholder="Such-Link zum Öffnen, mit {q} (optional)">
+    <details style="margin:6px 0"><summary class="m" style="cursor:pointer">Erweitert: eigener Such-Link zum Öffnen</summary><input id="o" placeholder="https://…?q={q}"><div class="m">Nur nötig, wenn die Dienst-Marke über der Tabelle auf eine bestimmte Suchseite führen soll.</div></details>
     <select id="v"><option value="stream">Stream</option><option value="miete">Miete/Kauf online</option><option value="bibliothek">Bibliothek (ausleihbar)</option></select>
-    <div style="margin-top:10px"><button>Speichern</button> <button type="button" class="ghost" id="cx">Abbrechen</button></div>
+    <button type="button" class="x" id="svhelp" style="font-size:12px;text-decoration:underline;padding:6px 0">Was bedeuten Typ und Felder?</button>
+    <div style="margin-top:6px"><button>Speichern</button> <button type="button" class="ghost" id="cx">Abbrechen</button></div>
   </form>
 </dialog>
 <dialog id="pwdlg"><h3>Zugangsdaten entsperren</h3>
@@ -155,7 +182,7 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
     <input id="pw2" type="password" autocomplete="current-password" aria-label="Passwort" required><div class="m" id="pwmsg" style="color:var(--err)"></div>
     <div class="m">Passwort vergessen? Es lässt sich nicht wiederherstellen. Trage Key und Proxy im Zahnrad neu ein und speichere eine neue Datei mit neuem Passwort.</div>
     <div style="margin-top:10px"><button>Entsperren</button> <button type="button" class="ghost" id="pwx">Später</button></div></form></dialog>
-<dialog id="setdlg" class="wide"><h3>Einstellungen</h3>
+<dialog id="setdlg" class="wide"><button type="button" class="dx" id="setx" aria-label="Schließen" title="Schließen">×</button><div class="tabs"><button type="button" class="on" data-tab="t1">Einstellungen</button><button type="button" data-tab="t2">Dienste hinzufügen: Hilfe</button></div><div id="t1">
     <label for="key">TMDB-API-Key (bleibt nur in diesem Browser)</label><input id="key" type="password" autocomplete="off">
     <label for="px">Proxy-URL (Cloudflare Worker)</label><input id="px" placeholder="https://…workers.dev">
     <div class="group"><b>Zugang mit Passwort</b>
@@ -164,13 +191,36 @@ dialog.wide{width:min(480px,94vw);max-height:90vh;overflow:auto}dialog h3{font:6
       <button type="button" class="ghost" id="lock">Verschlüsselt speichern</button> <button type="button" class="ghost" id="unlock">Mit Passwort laden</button>
     </div>
     <label for="tex">Texturen</label><select id="tex"><option value="soft">Dezent</option><option value="strong">Kräftig</option><option value="off">Aus</option></select>
-    <button type="button" class="ghost" id="ex" style="margin-top:8px">Dienste als services.json speichern</button>
-    <div class="m">Legst du diese Datei ins Repository, gilt die Liste für alle Geräte. Eigene Änderungen im Browser bleiben erhalten.</div>
-    <label class="m">Dienste importieren<input id="im" type="file" accept=".json"></label>
-    <button type="button" class="ghost" id="rs">Standarddienste wiederherstellen</button>
+    
+    
+    
   
   <div class="m" style="margin-top:14px">Filmdaten: Diese Seite nutzt die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert. Verfügbarkeitsdaten kommen über TMDB von JustWatch.</div>
-  <div style="margin-top:14px"><button type="button" id="setx">Schließen</button></div></dialog>
+  </div><div id="t2" hidden>
+  <h3>Dienste hinzufügen</h3>
+  <p>Klicke links auf „+ Dienst hinzufügen“, gib einen Namen ein, wähle einen Typ und trage ein, wo gesucht werden soll. Mehr ist nicht nötig, alles andere ist optional.</p>
+  <h4>Welcher Typ?</h4>
+  <ul>
+    <li><b>Streaminganbieter (via TMDB):</b> Netflix, Mubi, Kanopy und ähnliche. Der Wert ist der Anbietername, wie TMDB ihn schreibt (z. B. MUBI). Braucht den TMDB-Key. „Land“ ist das Land des Katalogs (DE, GB …). „Nur aktuell streambar“ blendet Leih- und Kaufangebote aus.</li>
+    <li><b>Mediathek-Sender:</b> Sendernamen, mit Komma getrennt (z. B. ZDF,3SAT).</li>
+    <li><b>YouTube:</b> Der Wert ist ein Zusatz zur Suche, z. B. „full movie“. Braucht den Proxy.</li>
+    <li><b>archive.org:</b> Kein Wert nötig.</li>
+    <li><b>Website per Domain:</b> Für Seiten ohne eigene Suche. Der Wert ist die Domain (z. B. ubu.com). Gesucht wird über DuckDuckGo, das braucht den Proxy.</li>
+    <li><b>Eigene Such-URL:</b> Für Seiten mit eigener Suchseite. Der Wert ist deren Such-Adresse, <code>{q}</code> steht für den Suchbegriff. Das klappt nur, wenn die Treffer schon im Seitentext stehen und nicht erst per JavaScript nachgeladen werden. Braucht meist den Proxy.</li>
+    <li><b>Katalog-Link:</b> Öffnet nur die Katalogsuche, die Seite liest nichts aus. Den Bestand prüfst du dort selbst. Das ist der Rückfall für Kataloge, die sich nicht auslesen lassen (z. B. WorldCat).</li>
+    <li><b>Bibliotheksverbund hbz (lobid):</b> Fragt den offenen Verbundkatalog, ob eine Bibliothek den Film im Bestand hat. Beim Hinzufügen suchst du deine Bibliotheken per Name oder Ort und kreuzt mehrere an. Jede wird ein eigener Knopf, so schaltest du Bibliotheken einzeln an und aus. Alternativ trägst du die ISIL-Kennung von Hand ein. Zeigt den Bestand, nicht ob er gerade verliehen ist.</li>
+    <li><b>Seitenindex:</b> Für Seiten ohne Suche, die nur Übersichtslisten haben (z. B. UbuWeb). Einmal mit ⟳ einlesen, danach ist alles durchsuchbar.</li>
+  </ul>
+  <h4>Verfügbarkeit</h4>
+  <p><b>Stream:</b> sofort ansehbar. <b>Miete/Kauf:</b> online, aber kostenpflichtig pro Film. <b>Bibliothek:</b> ausleihbar, nicht sofort. Danach richten sich die Filter links und die farbigen Marken in der Tabelle.</p>
+  <h4>Warum gibt es zwei Adressen?</h4>
+  <p>Es zählt nur die erste, der Wert. Die zweite steht unter „Erweitert“ und ist reine Bequemlichkeit: Sie bestimmt, wohin die Dienst-Marke über der Tabelle führt, wenn du selbst bei dem Dienst suchen willst. Bei „Eigene Such-URL“ und „Katalog-Link“ ist der Wert schon die Such-Adresse, dort brauchst du die zweite nie. Lässt du sie sonst leer, öffnet die Marke eine Google-Suche auf den Dienst.</p>
+  <h4>Tipps</h4>
+  <ul><li>Teste einen neuen Dienst mit einem Film, den du kennst. Die Marke über der Tabelle zeigt bei Fehlern den Grund in Rot.</li>
+  <li>Seiten, die den Proxy brauchen, musst du zusätzlich in der Liste <code>ALLOW</code> im Cloudflare-Worker eintragen.</li>
+  <li>Dienste für alle Geräte teilen: „⤓ Export“ und die Datei <code>services.json</code> ins Repository legen.</li></ul>
+</div></dialog>
+<div id="selpop" class="pop" hidden></div>
 <div id="colpop" class="pop" hidden><b>Spalten</b><div class="m">Häkchen zeigt oder versteckt, Pfeile verschieben. Du kannst auch die Überschriften in der Tabelle ziehen.</div>
   <div id="cols"></div><button type="button" class="ghost" id="colreset" style="margin-top:8px">Zurücksetzen</button></div>
 <div id="pop" class="pop" hidden></div>
@@ -185,26 +235,17 @@ const COLS = [['score', 'Relevanz'], ['title', 'Titel'], ['service', 'Dienst'], 
   ['director', 'Regisseur'], ['country', 'Land'], ['note', 'Hinweis'], ['minutes', 'Länge (Min.)'], ['lang', 'Sprache'], ['subs', 'Untertitel'], ['action', 'Aktion']];
 const NUM = ['minutes', 'year', 'score'];
 const HINT = {tmdb: 'Anbietername bei TMDB, z. B. MUBI', mediathek: 'Sender, Komma-getrennt, z. B. ZDF,3SAT', youtube: 'Zusatz zur Suche, z. B. full movie',
-  archive: 'Kein Wert nötig', ddg: 'Domain, z. B. ubu.com (braucht Proxy)', html: 'Such-URL mit {q}', link: 'Katalog-URL mit {q}',
+  archive: 'Kein Wert nötig', ddg: 'Domain, z. B. ubu.com (braucht Proxy)', html: 'Such-URL mit {q}', link: 'Katalog-URL mit {q}', lobid: 'ISIL-Kennung, oder unten die Bibliothek suchen und ankreuzen',
   siteindex: 'Übersichtsseite, z. B. https://www.ubu.com/film/index.html (Proxy nötig)'};
-const D = (id, name, type, arg, avail, extra) => ({id, name, type, arg, avail, region: 'DE', stream_only: true, ...extra});
+// Notliste für den Fall, dass services.json nicht erreichbar ist. Die eigentliche Dienste-Liste steht in services.json.
 const DEF = [
-  D('netflix', 'Netflix', 'tmdb', 'Netflix', 'stream', {open: 'https://www.netflix.com/search?q={q}'}),
-  D('mubi', 'Mubi', 'tmdb', 'MUBI', 'stream'), D('kanopy', 'Kanopy', 'tmdb', 'Kanopy', 'stream'),
-  D('bbc', 'BBC iPlayer', 'tmdb', 'BBC iPlayer', 'stream', {region: 'GB', open: 'https://www.bbc.co.uk/iplayer/search?q={q}'}),
-  D('ard', 'ARD', 'mediathek', 'ARD,BR,HR,MDR,NDR,RBB,SR,SWR,WDR,ONE', 'stream', {open: 'https://www.ardmediathek.de/suche/{q}'}),
-  D('zdf', 'ZDF', 'mediathek', 'ZDF,3SAT', 'stream', {open: 'https://www.zdf.de/suche?q={q}'}),
-  D('arte', 'Arte', 'mediathek', 'ARTE', 'stream', {open: 'https://www.arte.tv/de/search/?q={q}'}),
-  D('youtube', 'YouTube', 'youtube', 'full movie', 'stream', {open: 'https://www.youtube.com/results?search_query={q}'}),
-  D('archive', 'archive.org', 'archive', '', 'stream', {open: 'https://archive.org/search?query={q}'}),
-  D('rarefilmm', 'rarefilmm', 'html', 'https://rarefilmm.com/?s={q}', 'stream'),
-  D ('bilibili', 'bilibili', 'youtube', 'full movie', 'stream', {open: 'https://search.bilibili.com/en/all?keyword={q}&from_source=web_search&search_source=5'}),
-  D('ubuweb', 'UbuWeb', 'siteindex', 'https://www.ubu.com/film/index.html', 'stream', {open: 'https://www.google.com/search?q=site%3Aubu.com%2Ffilm+{q}'}), D('fya', 'Films for Action', 'ddg', 'filmsforaction.org', 'stream'),
-  D('afa', 'Anarchist Film Archive', 'ddg', 'anarchistfilmarchive.org', 'stream'),
-  D('worldcat', 'WorldCat (Bibliotheken)', 'link', 'https://search.worldcat.org/search?q={q}', 'bibliothek')];
+  {id: 'archive', name: 'archive.org', type: 'archive', arg: '', avail: 'stream', open: 'https://archive.org/search?query={q}'},
+  {id: 'ard', name: 'ARD', type: 'mediathek', arg: 'ARD,BR,HR,MDR,NDR,RBB,SR,SWR,WDR,ONE', avail: 'stream', open: 'https://www.ardmediathek.de/suche/{q}'},
+  {id: 'zdf', name: 'ZDF', type: 'mediathek', arg: 'ZDF,3SAT', avail: 'stream', open: 'https://www.zdf.de/suche?q={q}'},
+  {id: 'arte', name: 'Arte', type: 'mediathek', arg: 'ARTE', avail: 'stream', open: 'https://www.arte.tv/de/search/?q={q}'}];
 let S = ld('cfg', null) || {services: DEF, key: '', proxy: ''};
 const save = () => sv('cfg', S);
-S.services.forEach(s => { if ((s.id === 'ubuweb' || s.id === 'rarefilmm') && s.type === 'ddg') Object.assign(s, DEF.find(x => x.id === s.id)); });
+
 let rows = [], cands = [], stat = {}, Fq = {}, lastQ = '', raw0 = '', pickId = null, runId = 0, editId = null, sort = {k: 'score', d: -1}, errs = '';
 let off = new Set(ld('off', []));
 const IDX = {}; let showTr = false;
@@ -253,15 +294,22 @@ function parseQ(raw) {
 }
 
 // ---------- Netzwerk: direkt, sonst über optionalen Proxy ----------
-async function fx(url, opt = {}, force) {
+async function fx0(url, opt = {}, force) {
   const px = S.proxy && S.proxy.replace(/\/$/, '') + '/?u=';
-  const go = async u => { const r = await fetch(u, opt); if (!r.ok) { const e = new Error('HTTP ' + r.status); e.http = 1; throw e; }
+  const go = async u => { let r; try { r = await fetch(u, {...opt, signal: AbortSignal.timeout(20000)}); } catch (e) { if (e.name === 'TimeoutError') { const t = new Error('Zeitüberschreitung (20 s)'); t.http = 1; throw t; } throw e; }
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.http = 1; throw e; }
     const b = await r.arrayBuffer();
     const cs = (r.headers.get('content-type') || '').match(/charset=([\w-]+)/i)?.[1] || new TextDecoder('latin1').decode(b.slice(0, 2048)).match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1] || 'utf-8';
     try { return new TextDecoder(cs).decode(b); } catch { return new TextDecoder().decode(b); } };
   if (!force) try { return await go(url); } catch (e) { if (e.http) throw e; if (!px) throw new Error('Vom Browser blockiert (CORS), Proxy nötig'); }
   if (!px) throw new Error('Proxy nötig (Einstellungen)');
   return go(px + encodeURIComponent(url));
+}
+const CACHE = new Map();   // gleiche Anfragen innerhalb von 10 Minuten nicht erneut stellen (schont die Dienste)
+async function fx(url, opt = {}, force) {
+  const key = url + '|' + (opt.body || ''), hit = CACHE.get(key);
+  if (hit && Date.now() - hit.t < 6e5) return hit.v;
+  const v = await fx0(url, opt, force); CACHE.set(key, {t: Date.now(), v}); return v;
 }
 const tj = (p, q = '') => fx(`https://api.themoviedb.org/3${p}?api_key=${S.key}&language=de-DE${q}`).then(JSON.parse);
 const reg = new Intl.DisplayNames(['de'], {type: 'region'}), regEn = new Intl.DisplayNames(['en'], {type: 'region'});
@@ -338,6 +386,17 @@ const A = {
     }));
     return res.flat();
   },
+  async lobid(s, c) {   // offener hbz-Verbundkatalog: zeigt Bestand, nicht den Ausleihstatus
+    const isils = s.arg.split(',').map(x => x.trim()).filter(Boolean), res = [];
+    for (const v of c.variants.slice(0, 2)) for (const isil of (isils.length ? isils.slice(0, 3) : [''])) {
+      const u = 'https://lobid.org/resources/search?format=json&size=20&q=' + encodeURIComponent(v) + (isil ? '&owner=' + encodeURIComponent('http://lobid.org/organisations/' + isil) : '');
+      res.push(JSON.parse(await fx(u)).member || []);
+    }
+    const seen = new Set();
+    return res.flat().filter(m => !seen.has(m.id) && seen.add(m.id) && /video|dvd|blu|film|bildtr/i.test(JSON.stringify([m.type, m.medium, m.title]))).slice(0, 20).map(m => ({
+      title: String(m.title) + (m.otherTitleInformation?.[0] ? ': ' + m.otherTitleInformation[0] : ''), url: String(m.id).replace(/#!$/, '').replace('http://', 'https://'),
+      year: +(m.publication?.[0]?.startDate) || null, avail: 'bibliothek', note: isils.length ? 'Bestand: ' + isils.join(', ') : 'Verbundkatalog hbz'}));
+  },
   async siteindex(s, c) {
     const idx = await getIdx(s), qs = c.variants.map(sq), out = [];
     for (const it of idx.items) {
@@ -350,6 +409,13 @@ const A = {
 };
 const openUrl = (s, q) => (s.open || (s.type === 'ddg' ? G(`site:${s.arg} {q}`) : s.type === 'html' || s.type === 'link' ? s.arg : G(s.name + ' {q}'))).replace('{q}', s.open || s.type === 'html' || s.type === 'link' ? encodeURIComponent(q) : q);
 
+const L3 = {eng: 'en', fre: 'fr', fra: 'fr', ger: 'de', deu: 'de', spa: 'es', ita: 'it', rus: 'ru', jpn: 'ja', por: 'pt', dut: 'nl', nld: 'nl', swe: 'sv', pol: 'pl', chi: 'zh', zho: 'zh'};
+const LW = {english: 'en', englisch: 'en', german: 'de', deutsch: 'de', french: 'fr', 'französisch': 'fr', spanish: 'es', italian: 'it', russian: 'ru', japanese: 'ja'};
+const LN = new Intl.DisplayNames(['de'], {type: 'language'});
+const normLang = l => { if (!l) return null; l = String(l).trim().toLowerCase(); if (L3[l]) return L3[l]; if (/^[a-z]{2}(-[a-z]{2})?$/.test(l)) return l.slice(0, 2); const w = Object.keys(LW).find(k => l.startsWith(k)); return w ? LW[w] : null; };
+const langName = c => { try { return LN.of(c) || c; } catch { return c; } };
+let rq = 0; const renderSoon = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(); }); };
+const ICON = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>';
 // ---------- Metadaten aus dem Titel holen (Jahr, Regisseur, Länge, Untertitel) und Titel vereinheitlichen ----------
 const ROLE = "(?:directed by|dir\\.?|by|von|regie|r[ée]alis[ée]e? par|un film de|a film by|ein film von)";
 const STOP = /^(cut|edition|version|remastered|restored|director'?s?|trailer|part|teil|episode|film|movie|full|hd|uncut|complete|original|final|extended|collection|archive|archiv|documentary|dokumentation|short|kurzfilm|feature|official|clip|scene)\b/i;
@@ -435,7 +501,7 @@ async function go(raw, pick) {
   const {text, F} = parseQ(raw + ' ' + extra); if (!text) return;
   const ids = $$('.sc:checked').map(x => x.value), chosen = S.services.filter(s => ids.includes(s.id));
   if (!ids.length) { $('#info').textContent = 'Wähle mindestens einen Dienst aus.'; return; }
-  const my = ++runId; rows = []; cands = []; stat = {}; sel.clear(); Fq = F; lastQ = text; errs = '';
+  const my = ++runId; rows = []; cands = []; stat = {}; sel.clear(); curPick = null; Fq = F; lastQ = text; errs = '';
   history.replaceState(null, '', '#q=' + encodeURIComponent(raw));
   const h = [raw, ...ld('hist', []).filter(x => x !== raw)].slice(0, 20); sv('hist', h); $('#hist').innerHTML = h.map(x => `<option value="${esc(x)}">`).join('');
   const c = {q: text, F, variants: vars(text), pick: null};
@@ -447,7 +513,7 @@ async function go(raw, pick) {
     cands = r.results.slice(0, 5).map(m => ({id: m.id, title: m.title, original_title: m.original_title, year: m.release_date ? +m.release_date.slice(0, 4) : null}));
     const p = pick ? cands.find(x => x.id == pick) : cands[0];
     if (p && (pick || Math.max(dice(norm(text), norm(p.title)), dice(norm(text), norm(p.original_title))) > .5)) {
-      c.pick = p; c.variants = vars(text, p);
+      c.pick = p; curPick = p; c.variants = vars(text, p);
     }
   } catch (e) { errs = `TMDB: ${esc(e.message)}`; }
   if (my !== runId) return; drawCands(c);
@@ -462,7 +528,9 @@ async function go(raw, pick) {
 }
 function add(s, out, c) {
   for (let r of out) {
-    r = {...r}; extract(r, s);
+    r = {...r}; extract(r, s); r.lang = normLang(r.lang);
+    if (!/^https?:\/\//i.test(String(r.url))) continue;   // keine javascript:- oder anderen Links aus fremden Seiten übernehmen
+    if (r.sub_url && !/^https?:\/\//i.test(r.sub_url)) r.sub_url = null;
     const m = r.title.match(/\b(19\d\d|20\d\d)\b/);
     r = {minutes: null, lang: null, subs: null, sub_url: null, note: null, director: null, country: null, cx: '', year: null, avail: s.avail, ...r, service: s.name, id: ++uid};
     r.trailer = r.trailer || TR.test(r.title) || (s.type === 'youtube' && r.minutes != null && r.minutes <= 5);
@@ -470,7 +538,7 @@ function add(s, out, c) {
     r.gk = r.link ? 'zz-' + s.id : (c.pick && sim >= .8 ? sq(c.pick.title) : sq(r.title));
     rows.push(r);
   }
-  render();
+  renderSoon();
 }
 function drawCands(c) {
   $('#cw').hidden = cands.length < 2;
@@ -489,7 +557,7 @@ let order = [...(cs0.order || []).filter(k => KEYS.includes(k)), ...KEYS.filter(
 if (!(cs0.order || []).includes('note')) { order.splice(order.indexOf('note'), 1); order.splice(order.indexOf('country') + 1, 0, 'note'); }
 const vis = () => order.filter(k => !hid.has(k)), saveCols = () => sv('cols', {order, hide: [...hid]});
 let FV = {}, cur = [], sel = new Set(), uid = 0;
-function match(x, k, f) {
+function matchQ(x, k, f) {
   f = fold(f.trim()); if (!f) return true;
   const v = k === 'country' && x.country ? x.country + ' ' + x.cx : x[k];
   if (v == null || v === '') return $('#unk').checked;
@@ -516,31 +584,65 @@ const CELL = {
   year: x => x.year ?? dash, director: x => x.director ? esc(x.director) : dash, country: x => x.country ? esc(x.country) : dash,
   note: x => x.note ? `<span class="m">${esc(x.note)}</span>` : dash,
   minutes: (x, mn) => `${x.minutes ?? dash}${mn && x.minutes != null && x.minutes < mn ? ' <span class="w" title="Kürzer als die Mindestlänge, evtl. Trailer">kurz</span>' : ''}`,
-  lang: x => x.lang ? esc(x.lang) : dash, subs: x => x.subs ? 'ja' : x.subs === false ? 'nein' : dash, action: x => action(x)
+  lang: x => x.lang ? esc(langName(x.lang)) : dash, subs: x => x.subs ? 'ja' : x.subs === false ? 'nein' : dash, action: x => action(x)
 };
+const SELCOLS = ['service', 'avail', 'director', 'country', 'lang', 'subs'];
+const vals = (x, k) => k === 'director' || k === 'country' ? String(x[k] || '').split(/\s*,\s*/).filter(Boolean) : k === 'subs' ? (x.subs ? ['ja'] : x.subs === false ? ['nein'] : []) : x[k] ? [String(x[k])] : [];
+const lab = (k, v) => k === 'avail' ? AV[v] || v : k === 'lang' ? langName(v) : v;
+let curPick = null;
+function matchF(x, k, f) {
+  if (f == null || f === '') return true;
+  const unk = $('#unk').checked;
+  if (typeof f === 'object') { if (f.min === '' && f.max === '') return true; const v = x[k]; if (v == null || v === '') return unk; return (f.min === '' || +v >= +f.min) && (f.max === '' || +v <= +f.max); }
+  if (!SELCOLS.includes(k)) return matchQ(x, k, f);
+  const a = vals(x, k); if (f === '__none__') return !a.length; return a.length ? a.some(v => fold(v) === fold(f)) : unk;
+}
+function fillSel() {
+  $$('select[data-f]').forEach(sl => {
+    const k = sl.dataset.f, cnt = new Map();
+    rows.filter(x => showTr || !x.trailer).forEach(x => { const a = vals(x, k); (a.length ? a : ['__none__']).forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1)); });
+    const o = [...cnt].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))), sg = o.map(x => x.join(':')).join('|') + '#' + (FV[k] || '');
+    if (sl.dataset.sig === sg) return; sl.dataset.sig = sg;
+    sl.innerHTML = '<option value="">Alle</option>' + o.map(([v, n]) => `<option value="${esc(v)}">${v === '__none__' ? '(unbekannt)' : esc(lab(k, v))} (${n})</option>`).join(''); sl.value = FV[k] || '';
+  });
+}
 function drawHead() {
   const v = vis();
-  $('#th').innerHTML = '<tr><th class="ck"><input type="checkbox" id="selall" aria-label="Alle sichtbaren Treffer auswählen"></th>' + v.map(k => {
+  const fcell = k => k === 'action' ? '' : NUM.includes(k)
+    ? `<div class="rng"><input type="number" data-f="${k}" data-r="min" value="${esc(FV[k]?.min ?? '')}" placeholder="von" aria-label="${LAB[k]} von"><input type="number" data-f="${k}" data-r="max" value="${esc(FV[k]?.max ?? '')}" placeholder="bis" aria-label="${LAB[k]} bis"></div>`
+    : SELCOLS.includes(k) ? `<select data-f="${k}" aria-label="Filter: ${LAB[k]}"></select>`
+    : `<input data-f="${k}" value="${esc(FV[k] || '')}" placeholder="Filter" aria-label="Filter: ${LAB[k]}">`;
+  $('#th').innerHTML = '<tr><th class="ck"><input type="checkbox" id="selall" aria-label="Alle sichtbaren Treffer auswählen"><button type="button" class="x" id="selmenu" aria-label="Aktionen für die Auswahl" title="Aktionen für die Auswahl: exportieren u. a.">▾</button></th>' + v.map(k => {
     const on = sort.k === k;
-    return `<th data-col="${k}" draggable="true" title="Klicken zum Sortieren, ziehen zum Verschieben" ${k !== 'action' ? `data-k="${k}"` : ''} class="${on ? 'sorted' : ''}" ${on ? `aria-sort="${sort.d > 0 ? 'ascending' : 'descending'}"` : ''}>${LAB[k]}${on ? `<span class="ar">${sort.d > 0 ? '▲' : '▼'}</span>` : ''}${k === 'score' ? '<button type="button" class="q" data-help="rel" aria-label="Wie entsteht die Relevanz?">?</button>' : ''}</th>`;
-  }).join('') + '</tr><tr><th class="ck"></th>' + v.map(k => `<th>${k === 'action' ? '' : `<input data-f="${k}" value="${esc(FV[k] || '')}" placeholder="Filter" aria-label="Filter: ${LAB[k]}">`}</th>`).join('') + '</tr>';
+    return `<th data-col="${k}" draggable="true" title="Klicken zum Sortieren, ziehen zum Verschieben" ${k !== 'action' ? `data-k="${k}"` : ''} class="${on ? 'sorted' : ''}" ${on ? `aria-sort="${sort.d > 0 ? 'ascending' : 'descending'}"` : ''}><span class="grip">⠿</span>${LAB[k]}${on ? `<span class="ar">${sort.d > 0 ? '▲' : '▼'}</span>` : ''}${k === 'score' ? '<button type="button" class="q" data-help="rel" aria-label="Wie entsteht die Relevanz?">?</button>' : ''}</th>`;
+  }).join('') + '</tr><tr><th class="ck"></th>' + v.map(k => `<th data-col="${k}">${fcell(k)}</th>`).join('') + '</tr>';
+  fillSel();
+}
+function selMenu(btn) {
+  const p = $('#selpop'); if (!p.hidden) { p.hidden = true; return; }
+  const n = cur.filter(x => sel.has(x.id)).length, t = n ? n + ' ausgewählte' : 'alle ' + cur.length + ' sichtbaren';
+  p.innerHTML = `<button data-a="all">Alle sichtbaren auswählen</button><button data-a="none">Auswahl aufheben</button><hr><button data-a="csv">${t} Treffer als CSV exportieren</button><button data-a="json">${t} Treffer als JSON exportieren</button>`;
+  p.hidden = false; const b = btn.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(b.left, innerWidth - p.offsetWidth - 12)) + 'px'; p.style.top = (b.bottom + 6) + 'px';
 }
 function render() {
   const av = $$('.av:checked').map(x => x.value), min = +$('#min').value || 0, g = fold($('#gq').value.trim());
   const H = [['director', Fq.d], ['country', Fq.c], ['year', Fq.ysoft ? '' : Fq.y], ['minutes', Fq.len], ['lang', Fq.l]].filter(x => x[1]);
-  const fs = [...Object.entries(FV).filter(x => x[1].trim()), ...H];
-  const nt = rows.filter(x => x.trailer).length; $('#trb').hidden = !nt; $('#trb').textContent = (showTr ? 'Trailer ausblenden' : 'Trailer anzeigen') + ' (' + nt + ')';
+  const nt = rows.filter(x => x.trailer).length; $('#trb').hidden = !nt; $('#trb').innerHTML = ICON + (showTr ? 'Trailer ausblenden' : 'Trailer anzeigen') + ' (' + nt + ')'; $('#trb').classList.toggle('on', showTr);
   let r = rows.filter(x => (showTr || !x.trailer) && av.includes(x.avail) && (!$('#sub').checked || x.subs) && !($('#hide').checked && min && x.minutes != null && x.minutes < min) &&
-    (!g || fold([x.service, x.title, x.director, x.country, x.lang, x.note].join(' ')).includes(g)) && fs.every(([k, f]) => match(x, k, f)));
-  const grp = $('#grp').checked && sort.k === 'score' && sort.d < 0;
-  if (grp) { const mx = {}; r.forEach(x => mx[x.gk] = Math.max(mx[x.gk] || 0, x.score)); r.sort((a, b) => mx[b.gk] - mx[a.gk] || (a.gk > b.gk ? 1 : a.gk < b.gk ? -1 : 0) || b.score - a.score); }
-  else r.sort((a, b) => { const A = a[sort.k] ?? '', B = b[sort.k] ?? ''; return (A > B ? 1 : A < B ? -1 : 0) * sort.d; });
-  cur = r; const v = vis(); let prev;
-  $('#tb').innerHTML = r.map(x => {
-    const sub = grp && x.gk === prev; prev = x.gk;
-    return `<tr class="${sub ? 'sub' : ''}${sel.has(x.id) ? ' sel' : ''}"><td class="ck"><input type="checkbox" data-id="${x.id}" ${sel.has(x.id) ? 'checked' : ''} aria-label="Treffer auswählen"></td>` +
-      v.map(k => `<td data-c="${k}">${CELL[k](x, min)}</td>`).join('') + '</tr>';
-  }).join('');
+    (!g || fold([x.service, x.title, x.director, x.country, x.lang, x.note].join(' ')).includes(g)) && H.every(([k, f]) => matchQ(x, k, f)) && Object.entries(FV).every(([k, f]) => matchF(x, k, f)));
+  const grp = $('#grp').checked && sort.k === 'score' && sort.d < 0; let groups = null;
+  if (grp) {
+    const m = new Map(); r.forEach(x => { if (!m.has(x.gk)) m.set(x.gk, []); m.get(x.gk).push(x); });
+    groups = [...m.values()].map(a => a.sort((p, q) => q.score - p.score)).sort((a, b) => b[0].score - a[0].score || (a[0].gk > b[0].gk ? 1 : -1)); r = groups.flat();
+  } else r.sort((a, b) => { const A = a[sort.k] ?? '', B = b[sort.k] ?? ''; return (A > B ? 1 : A < B ? -1 : 0) * sort.d; });
+  cur = r; const v = vis();
+  const row = (x, inn) => `<tr class="${inn ? 'in' : ''}${sel.has(x.id) ? ' sel' : ''}"><td class="ck"><input type="checkbox" data-id="${x.id}" ${sel.has(x.id) ? 'checked' : ''} aria-label="Treffer auswählen"></td>` + v.map(k => `<td data-c="${k}">${CELL[k](x, min)}</td>`).join('') + '</tr>';
+  $('#tb').innerHTML = groups ? groups.map(a => {
+    if (a.length < 2) return row(a[0], false);
+    const b = a[0], d = a.find(x => x.director)?.director, p = curPick && sq(curPick.title) === b.gk ? curPick : null, y = p?.year || a.find(x => x.year)?.year;
+    return `<tr class="gh"><td class="ck"><input type="checkbox" data-g="${esc(b.gk)}" ${a.every(x => sel.has(x.id)) ? 'checked' : ''} aria-label="Alle Treffer dieses Films auswählen"></td><td colspan="${v.length}">${esc(p ? p.title : b.title)}${y ? ' (' + y + ')' : ''}${d ? ` <span class="m">· ${esc(d)}</span>` : ''} <span class="m">· ${a.length} Fundorte</span></td></tr>` + a.map(x => row(x, true)).join('');
+  }).join('') : r.map(x => row(x, false)).join('');
+  fillSel();
   const n = r.filter(x => sel.has(x.id)).length; $('#nsel').textContent = n ? n + ' ausgewählt' : '';
   const pending = Object.values(stat).some(x => x.st === 'run');
   $('#info').innerHTML = `${r.length} von ${rows.length - (showTr ? 0 : nt)} Treffern für „${esc(lastQ)}“${pending ? ' (weitere Dienste laufen noch)' : ''}` +
@@ -574,6 +676,7 @@ const HELP = {
 };
 document.addEventListener('click', e => {
   if (!e.target.closest('#colpop,#colbtn')) $('#colpop').hidden = true;
+  if (!e.target.closest('#selpop,#selmenu')) $('#selpop').hidden = true;
   const p = $('#pop'), q = e.target.closest('.q');
   if (!q) { if (!e.target.closest('#pop')) p.hidden = true; return; }
   e.preventDefault(); if (!p.hidden && p.dataset.k === q.dataset.help) { p.hidden = true; return; }
@@ -583,7 +686,7 @@ document.addEventListener('click', e => {
 // ---------- Dienste verwalten, Einstellungen ----------
 function typeUI() {
   const t = $('#t').value; $('#hint').textContent = HINT[t]; $('#a').placeholder = HINT[t]; $('#a').disabled = t === 'archive';
-  $$('.tm').forEach(x => x.hidden = t !== 'tmdb');
+  $$('.tm').forEach(x => x.hidden = t !== 'tmdb'); $('#libbox').hidden = t !== 'lobid';
 }
 function openForm(s) {
   editId = s?.id || null; $('#n').value = s?.name || ''; $('#t').value = s?.type || 'ddg'; $('#a').value = s?.arg || ''; $('#r').value = s?.region || 'DE';
@@ -593,7 +696,7 @@ function openForm(s) {
 function drawServices() {
   $('#sv').innerHTML = S.services.map(s => {
     const i = IDX[s.id] || ld('idx:' + s.id, null), si = s.type === 'siteindex';
-    return `<div class="srow"><label><input type="checkbox" class="sc" value="${esc(s.id)}" ${off.has(s.id) ? '' : 'checked'}>${esc(s.name)}</label>` +
+    return `<div class="srow"><label class="tog" style="--cc:var(--c1)"><input type="checkbox" class="sc" value="${esc(s.id)}" ${off.has(s.id) ? '' : 'checked'}>${esc(s.name)}</label>` +
       (si ? `<button class="x" data-a="idx" data-id="${esc(s.id)}" aria-label="Index von ${esc(s.name)} aufbauen" title="Index aufbauen oder aktualisieren">⟳</button><button class="x" data-a="exp" data-id="${esc(s.id)}" aria-label="Index speichern" title="Index als Datei speichern">⤓</button>` : '') +
       `<button class="x" data-a="edit" data-id="${esc(s.id)}" aria-label="${esc(s.name)} bearbeiten" title="Bearbeiten">✎</button>` +
       `<button class="x" data-a="del" data-id="${esc(s.id)}" aria-label="${esc(s.name)} entfernen" title="Entfernen">×</button></div>` +
@@ -638,14 +741,19 @@ $('#rs').addEventListener('click', () => { if (confirm('Alle eigenen Änderungen
 $('#im').addEventListener('change', async e => { try { S.services = JSON.parse(await e.target.files[0].text()); save(); drawServices(); } catch { alert('Die Datei ist keine gültige Dienste-Liste.'); } });
 
 $('#th').addEventListener('click', e => {
+  if (e.target.closest('#selmenu')) return selMenu(e.target.closest('#selmenu'));
   if (e.target.closest('.q')) return; const th = e.target.closest('th[data-k]'); if (!th) return; const k = th.dataset.k;
   sort = {k, d: sort.k === k ? -sort.d : (k === 'score' ? -1 : 1)}; drawHead(); render();
 });
-$('#th').addEventListener('input', e => { const k = e.target.dataset.f; if (k === undefined) return; FV[k] = e.target.value; render(); });
+$('#th').addEventListener('input', e => { const k = e.target.dataset.f; if (k === undefined) return; if (e.target.dataset.r) FV[k] = {min: '', max: '', ...(FV[k] || {}), [e.target.dataset.r]: e.target.value}; else FV[k] = e.target.value; render(); });
 $('#th').addEventListener('change', e => { if (e.target.id === 'selall') { cur.forEach(x => e.target.checked ? sel.add(x.id) : sel.delete(x.id)); render(); } });
-$('#tb').addEventListener('change', e => { const id = +e.target.dataset.id; if (!id) return; e.target.checked ? sel.add(id) : sel.delete(id); render(); });
+$('#tb').addEventListener('change', e => {
+  const g = e.target.dataset.g; if (g !== undefined) { cur.filter(x => x.gk === g).forEach(x => e.target.checked ? sel.add(x.id) : sel.delete(x.id)); return render(); }
+  const id = +e.target.dataset.id; if (!id) return; e.target.checked ? sel.add(id) : sel.delete(id); render();
+});
+$('#selpop').addEventListener('click', e => { const a = e.target.dataset.a; if (!a) return; $('#selpop').hidden = true; if (a === 'all') cur.forEach(x => sel.add(x.id)); else if (a === 'none') sel.clear(); else return exportAs(a); render(); });
 $('#trb').addEventListener('click', () => { showTr = !showTr; render(); });
-$('#ecsv').addEventListener('click', () => exportAs('csv')); $('#ejson').addEventListener('click', () => exportAs('json'));
+
 $('#cands').addEventListener('click', e => { const id = e.target.dataset.id; if (id) go(raw0, id); });
 $('#f').addEventListener('submit', e => { e.preventDefault(); go($('#q').value.trim()); });
 $$('.av,#min,#hide,#sub,#gq,#unk,#grp').forEach(el => el.addEventListener('input', () => rows.length && render()));
@@ -655,31 +763,70 @@ $('#hist').innerHTML = ld('hist', []).map(x => `<option value="${esc(x)}">`).joi
 let SHARED = null;
 const sig = s => JSON.stringify(Object.entries(s).filter(([, v]) => v !== '' && v != null).sort(([a], [b]) => a < b ? -1 : 1));
 async function syncShared() {
-  let SH; try { const r = await fetch('services.json', {cache: 'no-store'}); if (!r.ok) return; SH = await r.json(); } catch { return; }
+  let SH; try { const r = await fetch('services.json', {cache: 'no-store'}); if (!r.ok) throw 0; SH = await r.json(); }
+  catch { if (!S.base) $('#info').textContent = 'Hinweis: services.json nicht gefunden, es gilt nur eine kleine Notliste. Lege die Datei ins Repository (siehe README).'; return; }
   if (!Array.isArray(SH)) return;
-  SHARED = SH; const old = S.base || DEF, rm = new Set(S.removed || []), loc = new Map(S.services.map(s => [s.id, s])), out = [];
+  SHARED = SH; const old = S.base || null, rm = new Set(S.removed || []), loc = new Map(S.services.map(s => [s.id, s])), out = [];
   for (const n of SH) {
-    const l = loc.get(n.id), o = old.find(x => x.id === n.id); loc.delete(n.id);
+    const l = loc.get(n.id), o = old?.find(x => x.id === n.id); loc.delete(n.id);
     if (!l) { if (!rm.has(n.id)) out.push(n); }                     // neuer Dienst vom Betreiber
-    else out.push(o && sig(l) === sig(o) ? n : l);                  // unverändert: Betreiber-Fassung, eigene Änderung: bleibt
+    else out.push(!old || (o && sig(l) === sig(o)) ? n : l);                  // unverändert: Betreiber-Fassung, eigene Änderung: bleibt
   }
-  for (const [id, l] of loc) { const o = old.find(x => x.id === id); if (!(o && sig(l) === sig(o))) out.push(l); }   // eigene Dienste bleiben, vom Betreiber entfernte unveränderte verschwinden
+  for (const [id, l] of loc) { const o = old?.find(x => x.id === id); if (!old || !(o && sig(l) === sig(o))) out.push(l); }   // eigene Dienste bleiben, vom Betreiber entfernte unveränderte verschwinden
   S.services = out; S.base = SH; save(); drawServices();
 }
 // ---------- Spalten direkt in der Tabelle: ziehen, Menü; Zahnrad ----------
 let dragK = null;
-$('#th').addEventListener('dragstart', e => { const th = e.target.closest('th[data-col]'); if (!th) return; dragK = th.dataset.col; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragK); });
-$('#th').addEventListener('dragover', e => { if (dragK && e.target.closest('th[data-col]')) e.preventDefault(); });
+const clr = () => $$('th.over,th.drag').forEach(t => t.classList.remove('over', 'drag'));
+$('#th').addEventListener('dragstart', e => { const th = e.target.closest('th[draggable=true]'); if (!th) return; dragK = th.dataset.col; th.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragK); });
+$('#th').addEventListener('dragover', e => { const th = e.target.closest('th[data-col]'); if (!dragK || !th) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; $$('th.over').forEach(t => t.classList.remove('over')); if (th.dataset.col !== dragK) th.classList.add('over'); });
 $('#th').addEventListener('drop', e => {
-  const th = e.target.closest('th[data-col]'); if (!th || !dragK || th.dataset.col === dragK) return; e.preventDefault();
-  order.splice(order.indexOf(dragK), 1); order.splice(order.indexOf(th.dataset.col), 0, dragK); dragK = null; saveCols(); drawCols(); drawHead(); render();
+  const th = e.target.closest('th[data-col]'); if (!th || !dragK) return; e.preventDefault(); const to = th.dataset.col;
+  if (to !== dragK) { order.splice(order.indexOf(dragK), 1); order.splice(order.indexOf(to), 0, dragK); saveCols(); drawCols(); }
+  dragK = null; drawHead(); render();
 });
+$('#th').addEventListener('dragend', () => { dragK = null; clr(); });
 $('#colbtn').addEventListener('click', () => {
   const p = $('#colpop'); p.hidden = !p.hidden; if (p.hidden) return;
   const b = $('#colbtn').getBoundingClientRect(); p.style.left = Math.max(8, Math.min(b.left, innerWidth - p.offsetWidth - 12)) + 'px'; p.style.top = (b.bottom + 6) + 'px';
 });
 $('#colreset').addEventListener('click', () => { order = [...KEYS]; hid = new Set(); saveCols(); drawCols(); drawHead(); render(); });
-$('#gear').addEventListener('click', () => $('#setdlg').showModal()); $('#setx').addEventListener('click', () => $('#setdlg').close());
+$('#gear').addEventListener('click', () => openSettings('t1')); $('#setx').addEventListener('click', () => $('#setdlg').close());
+// ---------- Bibliotheken suchen (lobid-organisations) ----------
+let libT;
+$('#libq').addEventListener('input', () => {
+  clearTimeout(libT);
+  libT = setTimeout(async () => {
+    const q = $('#libq').value.trim(), box = $('#libres'); $('#libadd').hidden = true;
+    if (q.length < 3) { box.innerHTML = ''; return; }
+    box.textContent = 'Suche …';
+    try {
+      const m = (JSON.parse(await fx('https://lobid.org/organisations/search?size=12&format=json&q=' + encodeURIComponent(q))).member || []).filter(x => x.isil);
+      box.innerHTML = m.length ? m.map(x => {
+        const n = x.name || x.label || (x.alternateName || [])[0] || x.isil, ort = x.address?.addressLocality || '';
+        return `<label class="tog" style="--cc:var(--c3)"><input type="checkbox" class="lib" data-isil="${esc(x.isil)}" data-name="${esc(n)}"><span>${esc(n)} <span class="m">${esc([ort, x.isil].filter(Boolean).join(' · '))}</span></span></label>`;
+      }).join('') : '<div class="m">Keine Bibliothek gefunden.</div>';
+      $('#libadd').hidden = !m.length;
+    } catch (e) { box.innerHTML = `<div class="m" style="color:var(--err)">Suche fehlgeschlagen (${esc(e.message)}). Du kannst die ISIL-Kennung auch von Hand eintragen.</div>`; }
+  }, 400);
+});
+$('#libadd').addEventListener('click', () => {
+  const ch = $$('.lib:checked'); if (!ch.length) return alert('Bitte zuerst Bibliotheken ankreuzen.');
+  ch.forEach(x => { const id = 'lib' + x.dataset.isil.toLowerCase().replace(/\W+/g, ''); if (!S.services.some(s => s.id === id)) S.services.push({id, name: x.dataset.name, type: 'lobid', arg: x.dataset.isil, avail: 'bibliothek', region: 'DE', stream_only: true, open: ''}); });
+  save(); $('#dlg').close(); drawServices();
+});
+// ---------- Dienste an/aus, Einstellungs-Reiter, wechselnde Suchtexte ----------
+const setAll = v => { $$('.sc').forEach(x => { x.checked = v; }); off = v ? new Set() : new Set(S.services.map(s => s.id)); sv('off', [...off]); };
+$('#svall').addEventListener('click', () => setAll(true)); $('#svnone').addEventListener('click', () => setAll(false));
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => { $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); $('#t1').hidden = b.dataset.tab !== 't1'; $('#t2').hidden = b.dataset.tab !== 't2'; }));
+const openSettings = tab => { $$('[data-tab]').find(b => b.dataset.tab === tab).click(); $('#setdlg').showModal(); };
+$('#svhelp').addEventListener('click', () => { $('#dlg').close(); openSettings('t2'); });
+const IDEEN = ['Welcher Film wartet heute auf dich?', 'Ein Film, den du noch nicht kennst, ist nur eine Suche entfernt.', 'Heute Abend: Kino im Kopf, Popcorn optional.',
+  'Such den Film, von dem alle reden, oder den, von dem keiner weiß.', 'Jede gute Nacht beginnt mit einem Titel.', 'Vergessene Klassiker warten darauf, wiederentdeckt zu werden.',
+  'Gib einen Titel ein, den Rest erledigt die Suche.', 'Noch nie gesehen? Umso besser.', 'Ein Regisseur, ein Jahr, ein ganzer Abend.', 'Seltene Funde schlummern in den Archiven.',
+  'Tipp einfach, was dir einfällt, und lass dich überraschen.', 'Kurzfilm, Klassiker oder Geheimtipp: Such los.', 'Dein nächster Lieblingsfilm versteckt sich irgendwo.', 'Filme sind Reisen ohne Koffer.'];
+let ip = Math.floor(Math.random() * IDEEN.length); $('#q').placeholder = IDEEN[ip];
+setInterval(() => { if (!$('#q').value) $('#q').placeholder = IDEEN[ip = (ip + 1) % IDEEN.length]; }, 7000);
 // ---------- Zugang mit Passwort: verschlüsselte Datei im Repository ----------
 const TE = new TextEncoder(), TD = new TextDecoder();
 const b64 = u => btoa(String.fromCharCode(...u)), ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
