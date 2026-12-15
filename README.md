@@ -77,5 +77,11 @@ Die Menünamen bei Cloudflare ändern sich gelegentlich. Der Weg bleibt aber gle
 
 ## tbd
 - Dienste hinzufügen: uA https://instr.iastate.libguides.com/c.php?g=49512&p=318829
+ - https://watch.plex.tv/de/search?query=salo
+ - https://reelgood.com/us/movie/the-italian-job-1969
+ - https://peliscope.com/movie/823219
+ - https://www.streamwithvpn.com/
+ - https://researchguides.uoregon.edu/find-videos-films/video_search_engines
+ - https://www.filmdienst.de/heimkino/tv-mediatheken
 - Benennung: Dienste = Quellen
 - Dienste aktualisieren
