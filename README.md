@@ -2,19 +2,12 @@
 
 # < https://kiowalara.github.io/Movie-finder/ >
 
-Eine persönliche Suchmaschine, die mehrere Quellen gleichzeitig fragt, ob ein Film gerade irgendwo ansehbar oder ausleihbar ist: Streamingdienste, Mediatheken, YouTube, archive.org, UbuWeb, rarefilmm und Bibliothekskataloge. Die Ergebnisse stehen in einer Tabelle, die du sortieren, filtern, anpassen und exportieren kannst.
-
-## Dateien im Repository
-
-| Datei | Pflicht? | Zweck |
-|---|---|---|
-| `index.html` | ja | Die ganze Seite. |
-| `README.md` | nein | Diese Anleitung. |
-| `worker.js` | nein | Code für den Boten. Er wird bei Cloudflare eingefügt, nicht auf GitHub gebraucht. |
-| `secrets.enc.json` | nein | Verschlüsselter TMDB-Key und Proxy, damit ein Passwort auf jedem Gerät reicht. |
-| `index-ubuweb.json` | nein | Fertige Datenbank für UbuWeb, damit nicht jedes Gerät neu einlesen muss. |
+Eine persönliche Suchmaschine, deren Ziel es ist, Verfügbarkeit von Filmen über mehrere nischige Websites zu erfassen: Streamingdienste, Mediatheken, YouTube, archive.org, UbuWeb, rarefilmm und Bibliothekskataloge. Die Ergebnisse stehen in einer Tabelle, die du sortieren, filtern, anpassen und exportieren kannst.
 
 ## Einrichtung
+### 0. Zugangsdaten per Passwort
+Wenn du das Passwort von mir hast, kannst du Schritt 1 und Schritt 2 überspringen.
+
 ### 1. TMDB-Key holen (empfohlen)
 1. Kostenloses Konto auf themoviedb.org anlegen, dann unter **Einstellungen, API** einen Key beantragen (privater Gebrauch).
 2. Den kurzen **API-Schlüssel** kopieren, nicht den langen „Read Access Token".
@@ -28,9 +21,7 @@ Die Menünamen bei Cloudflare ändern sich gelegentlich. Der Weg bleibt aber gle
 2. **Workers & Pages, Create, Create Worker.** Name z. B. `filmsuche-proxy`, dann **Deploy**.
 3. Die Adresse des Workers (endet auf `.workers.dev`) in der Filmsuche unter Zahnrad, „Proxy-URL" eintragen.
 
-### 3. Zugangsdaten per Passwort auf allen Geräten (optional)
-
-### 5. UbuWeb-Index aufbauen (optional)
+### 3. UbuWeb-Index aufbauen (optional)
  Datei `index-ubuweb.json` im Repository, dann finden sie alle Geräte automatisch.
 
 
@@ -73,7 +64,7 @@ Die Menünamen bei Cloudflare ändern sich gelegentlich. Der Weg bleibt aber gle
 | „Proxy nötig (Einstellungen)" | Proxy-URL fehlt im Zahnrad. |
 | „TMDB-Key fehlt" | Key im Zahnrad eintragen (Schritt 2). |
 | „HTTP 401" bei TMDB | Der Key ist falsch. Kopiere den kurzen API-Schlüssel. |
-| „Index fehlt" bei UbuWeb | Links auf ⟳ klicken (Schritt 5). |
+| „Index fehlt" bei UbuWeb | Links auf ⟳ klicken (Schritt 3). |
 | YouTube oder DuckDuckGo liefern nichts | Diese Seiten blockieren manchmal Server. Nutze die Dienst-Marke zum direkten Öffnen. |
 | Nichts passiert nach einem Update | Strg+F5 drücken. |
 
@@ -85,5 +76,4 @@ Die Menünamen bei Cloudflare ändern sich gelegentlich. Der Weg bleibt aber gle
 - Diese Seite nutzt die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert. Verfügbarkeitsdaten stammen über TMDB von JustWatch.
 
 ## tbd
-- Suche optimieren
 - Dienste hinzufügen: uA https://instr.iastate.libguides.com/c.php?g=49512&p=318829
