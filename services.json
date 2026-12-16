@@ -103,8 +103,7 @@
     "arg": "https://www.ubu.com/film/index.html",
     "avail": "stream",
     "region": "DE",
-    "stream_only": true,
-    "open": "https://www.google.com/search?q=site%3Aubu.com%2Ffilm+{q}"
+    "stream_only": true
   },
   {
     "id": "fya",
@@ -127,7 +126,7 @@
   {
     "id": "worldcat",
     "name": "WorldCat (Bibliotheken)",
-    "type": "link",
+    "type": "html",
     "arg": "https://search.worldcat.org/search?q={q}",
     "avail": "bibliothek",
     "region": "DE",
